@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بلاط — حاسبة بلاط الأرضيات والكراتين واللزق | Eng Amer Karim · AK125</title>
+<meta name="description" content="حاسبة بلاط: عدد البلاطات والكراتين والهدر وكمية اللزق والترويبة لمساحة أرضية بمقاس بلاطة محدد. Eng Amer Karim · AK125">
+<meta name="author" content="Eng Amer Karim">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#080d10;--card:#101b22;--line:#22333e;--ink:#eaf6fb;--dim:#93aebd;
+    --tile:#6fd3d9;--sand:#e3c48b;--good:#4fe08a;--warn:#ffc457;--bad:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 640px at 65% -10%,#123039 0%,var(--bg) 62%) fixed;
+    color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--tile);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+  header.top{position:sticky;top:0;z-index:40;background:rgba(8,13,16,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+  .badge{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;
+    justify-content:center;background:linear-gradient(135deg,var(--tile),var(--sand));
+    color:#06171a;font-weight:800;font-size:13px;direction:ltr}
+  .brand .tag{color:var(--dim);font-weight:500;font-size:13px}
+  nav.links{display:flex;gap:14px;margin-inline-start:auto;flex-wrap:wrap}
+  nav.links a{color:var(--dim);font-size:14px;padding:6px 2px;border-bottom:2px solid transparent}
+  nav.links a:hover{color:var(--ink);border-bottom-color:var(--tile);text-decoration:none}
+  .snd{border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:999px;
+    padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+  .snd.on{background:var(--tile);color:#06171a;border-color:var(--tile);font-weight:700}
+  .hero{padding:24px 0 4px}
+  .scene{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:linear-gradient(180deg,#0f2530,#060d11);box-shadow:0 24px 60px -34px rgba(111,211,217,.42)}
+  #scene{display:block;width:100%;height:300px}
+  .hud{position:absolute;inset-inline-start:14px;top:12px;display:flex;gap:14px;font-size:12px;
+    color:var(--dim);direction:ltr;flex-wrap:wrap}
+  .hud b{color:var(--tile);font-variant-numeric:tabular-nums}
+  .cap{position:absolute;inset-inline-end:14px;bottom:10px;font-size:12px;color:var(--dim);
+    background:rgba(6,13,17,.78);padding:4px 10px;border-radius:999px}
+  h1{font-size:clamp(30px,5.2vw,50px);margin:24px 0 6px;letter-spacing:-.5px}
+  h1 .dot{color:var(--tile)}
+  .sub{color:var(--dim);font-size:clamp(14px,2.1vw,17px);max-width:62ch;margin:0 0 6px}
+  section{padding:32px 0}
+  h2{font-size:clamp(20px,3vw,26px);margin:0 0 4px}
+  h2 small{display:block;color:var(--dim);font-size:13px;font-weight:400;margin-top:4px}
+  p.lead{color:var(--dim);margin:0 0 16px;max-width:70ch}
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .panel{background:linear-gradient(180deg,var(--card),#0b141a);border:1px solid var(--line);
+    border-radius:16px;padding:18px}
+  .panel h3{margin:0 0 14px;font-size:15px;color:var(--dim);font-weight:600}
+  .field{margin-bottom:16px}
+  .field .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+  .field label{font-size:14px}
+  .field .val{font-weight:700;color:var(--tile);font-size:15px;direction:ltr;unicode-bidi:isolate;
+    font-variant-numeric:tabular-nums}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+    background:linear-gradient(90deg,var(--tile) var(--p,50%),#1d2f39 var(--p,50%));outline:none;direction:ltr}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+    background:#eefcff;border:3px solid var(--tile);cursor:pointer;box-shadow:0 0 0 4px rgba(111,211,217,.16)}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#eefcff;
+    border:3px solid var(--tile);cursor:pointer}
+  select{width:100%;padding:10px 12px;border-radius:10px;background:#0c1820;color:var(--ink);
+    border:1px solid var(--line);font:inherit;font-size:14px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat{background:#0b141a;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat .k{font-size:12px;color:var(--dim);margin-bottom:2px}
+  .stat .v{font-size:21px;font-weight:800;direction:ltr;unicode-bidi:isolate;text-align:right;
+    font-variant-numeric:tabular-nums}
+  .stat .u{font-size:12px;color:var(--dim);font-weight:500}
+  .verdict{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:14px;border:1px solid var(--line);
+    background:#0b141a}
+  .verdict.ok{border-color:rgba(79,224,138,.45);background:rgba(79,224,138,.08)}
+  .verdict.warn{border-color:rgba(255,196,87,.45);background:rgba(255,196,87,.08)}
+  .verdict.bad{border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.08)}
+  .verdict b{direction:ltr;unicode-bidi:isolate}
+  .chartbox{margin-top:18px}
+  #chart{display:block;width:100%;height:260px;border:1px solid var(--line);border-radius:14px;background:#081116}
+  .legend{display:flex;gap:16px;color:var(--dim);font-size:12px;margin-top:8px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-inline-end:6px;vertical-align:middle}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .fcard{background:linear-gradient(180deg,var(--card),#0b141a);border:1px solid var(--line);
+    border-radius:14px;padding:16px}
+  .fcard h4{margin:0 0 8px;font-size:14px;color:var(--tile)}
+  .fcard .eq{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;
+    background:#081116;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;
+    color:#cdeff5;overflow-x:auto;white-space:nowrap}
+  .fcard p{color:var(--dim);font-size:13px;margin:8px 0 0}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:600;font-size:12px}
+  td.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+  .about ul{color:var(--dim);font-size:14px;padding-inline-start:20px;margin:0}
+  .about li{margin-bottom:8px}
+  .pill{display:inline-block;font-size:12px;color:var(--tile);border:1px solid rgba(111,211,217,.45);
+    border-radius:999px;padding:3px 10px;margin:0 0 10px}
+  footer{border-top:1px solid var(--line);margin-top:18px;padding:22px 0 40px;color:var(--dim);font-size:13px}
+  footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+  footer .fl{display:flex;gap:14px;flex-wrap:wrap}
+  @media (max-width:860px){
+    .calc,.grid3,.about{grid-template-columns:1fr}
+    #scene{height:230px}
+  }
+  @media (max-width:420px){.stats{grid-template-columns:1fr}nav.links{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="badge">AK</span>
+      <span>Eng Amer Karim <span class="tag">· AK125</span></span></div>
+    <nav class="links">
+      <a href="#calc">الحاسبة</a><a href="#formulas">المعادلات</a>
+      <a href="#guide">المقاسات</a><a href="#about">عن المشروع</a>
+    </nav>
+    <button class="snd" id="snd" type="button">صوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="scene">
+      <canvas id="scene"></canvas>
+      <div class="hud">
+        <span>area = <b id="hudA">0.0</b> m²</span>
+        <span>tiles = <b id="hudT">0</b></span>
+        <span>boxes = <b id="hudB">0</b></span>
+      </div>
+      <div class="cap">أرضية بتتبلّط — البلاطات بتترص بمقاس البلاطة الحقيقي</div>
+    </div>
+  </div>
+
+  <h1>بلاط<span class="dot">.</span></h1>
+  <p class="sub">حاسبة بلاط: طول وعرض الأرضية، مقاس البلاطة، نسبة الهدر، وعدد البلاطات في الكرتونة، وتطلع عدد البلاطات والكراتين وكمية اللزق والترويبة.</p>
+
+  <section id="calc">
+    <div class="calc">
+      <div class="panel">
+        <h3>المدخلات</h3>
+        <div class="field">
+          <div class="row"><label for="L">طول الأرضية</label><span class="val"><span id="LV">4.0</span> m</span></div>
+          <input type="range" id="L" min="1" max="20" step="0.1" value="4">
+        </div>
+        <div class="field">
+          <div class="row"><label for="W">عرض الأرضية</label><span class="val"><span id="WV">3.5</span> m</span></div>
+          <input type="range" id="W" min="1" max="20" step="0.1" value="3.5">
+        </div>
+        <div class="field">
+          <div class="row"><label for="t">مقاس البلاطة</label></div>
+          <select id="t"></select>
+        </div>
+        <div class="field">
+          <div class="row"><label for="wa">نسبة الهدر</label><span class="val"><span id="waV">10</span> %</span></div>
+          <input type="range" id="wa" min="0" max="25" step="1" value="10">
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <div class="row"><label for="pb">بلاطات في الكرتونة</label><span class="val"><span id="pbV">4</span></span></div>
+          <input type="range" id="pb" min="1" max="12" step="1" value="4">
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>النتائج</h3>
+        <div class="stats">
+          <div class="stat"><div class="k">مساحة الأرضية</div><div class="v"><span id="rA">0.0</span> <span class="u">m²</span></div></div>
+          <div class="stat"><div class="k">مساحة البلاطة</div><div class="v"><span id="rTA">0.00</span> <span class="u">m²</span></div></div>
+          <div class="stat"><div class="k">بلاطات مطلوبة</div><div class="v" id="rT">0</div></div>
+          <div class="stat"><div class="k">كراتين</div><div class="v" id="rB">0</div></div>
+          <div class="stat"><div class="k">لزق (≈4.5 kg/m²)</div><div class="v"><span id="rG">0</span> <span class="u">kg</span></div></div>
+          <div class="stat"><div class="k">ترويبة (≈0.5 kg/m²)</div><div class="v"><span id="rGr">0.0</span> <span class="u">kg</span></div></div>
+        </div>
+        <div class="verdict" id="verdict">—</div>
+      </div>
+    </div>
+
+    <div class="chartbox">
+      <canvas id="chart"></canvas>
+      <div class="legend">
+        <span><i style="background:#6fd3d9"></i>عدد الكراتين مع المساحة</span>
+        <span><i style="background:#e3c48b"></i>أرضيتك الحالية</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="formulas">
+    <h2>المعادلات المستخدمة <small>حساب مباشر للمساحة والعدد</small></h2>
+    <div class="grid3">
+      <div class="fcard"><h4>مساحة الأرضية</h4>
+        <div class="eq">A = length × width</div>
+        <p>لو الأرضية على شكل L، قسّمها مستطيلات واجمع مساحاتها.</p></div>
+      <div class="fcard"><h4>مساحة البلاطة</h4>
+        <div class="eq">a = (cm × cm) / 10000</div>
+        <p>بلاطة 60×60 = 0.36 م². التحويل من سم² لمتر² بالقسمة على 10000.</p></div>
+      <div class="fcard"><h4>عدد البلاطات</h4>
+        <div class="eq">tiles = ⌈ A × (1 + waste) / a ⌉</div>
+        <p>الهدر بيغطي القص عند الحواف والتلف في النقل.</p></div>
+      <div class="fcard"><h4>الكراتين</h4>
+        <div class="eq">boxes = ⌈ tiles / per_box ⌉</div>
+        <p>الكرتونة الكاملة هي وحدة الشراء، فالتقريب لأعلى.</p></div>
+      <div class="fcard"><h4>اللزق</h4>
+        <div class="eq">glue ≈ 4.5 kg/m²</div>
+        <p>متوسط للمفرود العادي؛ المفرود المزدوج بياخد أكتر.</p></div>
+      <div class="fcard"><h4>الترويبة</h4>
+        <div class="eq">grout ≈ 0.5 kg/m²</div>
+        <p>بتزيد مع عرض الفاصل وصغر مقاس البلاطة.</p></div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <h2>المقاسات <small>المقاسات الشائعة واستخدامها</small></h2>
+    <table>
+      <thead><tr><th>المقاس</th><th>المساحة</th><th>الاستخدام</th></tr></thead>
+      <tbody>
+        <tr><td>30 × 30 سم</td><td class="num">0.09 m²</td><td>حمامات ومطابخ</td></tr>
+        <tr><td>40 × 40 سم</td><td class="num">0.16 m²</td><td>أرضيات صغيرة</td></tr>
+        <tr><td>60 × 60 سم</td><td class="num">0.36 m²</td><td>الأكثر شيوعًا للصالات</td></tr>
+        <tr><td>80 × 80 سم</td><td class="num">0.64 m²</td><td>مساحات كبيرة</td></tr>
+        <tr><td>120 × 60 سم</td><td class="num">0.72 m²</td><td>ممرات وصالات واسعة</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="about">
+    <h2>عن المشروع</h2>
+    <div class="about">
+      <div>
+        <span class="pill">Eng Amer Karim · AK125</span>
+        <p class="lead">بلاط بيوفر مشكلة متكررة في التشطيب: بتشتري كراتين أقل من اللازم فترجع للمحل، أو أكتر فتفضل بلاطات مركونة. الحاسبة بتظبط الرقم من أول مرة.</p>
+        <ul>
+          <li>الهدر قابل للتعديل — 5% لغرفة مستطيلة بسيطة و15% لو فيه قص كتير.</li>
+          <li>كمية اللزق والترويبة محسوبة كتقدير هندسي على مساحة الأرضية.</li>
+          <li>المشهد بيرص البلاطات بمقاس البلاطة اللي تختاره فعلًا.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>افتراضات</h3>
+        <table><tbody>
+          <tr><td>اللزق</td><td class="num">4.5 kg/m²</td></tr>
+          <tr><td>الترويبة</td><td class="num">0.5 kg/m²</td></tr>
+          <tr><td>الهدر</td><td class="num">0 – 25%</td></tr>
+          <tr><td>الحساب</td><td class="num">أرضية مستطيلة</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Eng Amer Karim · AK125</strong> — بلاط، حاسبة بلاط الأرضيات.</div>
+    <div class="fl">
+      <a href="https://github.com/amerkarimhm" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة الذاتية</a>
+      <a href="https://www.youtube.com/@Elfolazy" target="_blank" rel="noopener">يوتيوب</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+
+  var SIZES = [
+    { name: "30 × 30 سم", cm: 30 },
+    { name: "40 × 40 سم", cm: 40 },
+    { name: "60 × 60 سم", cm: 60 },
+    { name: "80 × 80 سم", cm: 80 },
+    { name: "120 × 60 سم", cm: 120, h: 60 }
+  ];
+
+  var state = { L: 4, W: 3.5, size: 2, waste: 10, perBox: 4 };
+  var last = null;
+
+  var el = function(id){ return document.getElementById(id); };
+  var LEl = el("L"), WEl = el("W"), tEl = el("t"), waEl = el("wa"), pbEl = el("pb");
+
+  SIZES.forEach(function(s, i){
+    var o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = s.name;
+    tEl.appendChild(o);
+  });
+
+  function tileArea(i){
+    var s = SIZES[i];
+    var w = s.h || s.cm;
+    return (s.cm * w) / 10000;
+  }
+
+  function compute(){
+    var area = state.L * state.W;
+    var ta = tileArea(state.size);
+    var tiles = Math.max(1, Math.ceil(area * (1 + state.waste / 100) / ta));
+    var boxes = Math.max(1, Math.ceil(tiles / state.perBox));
+    return { area: area, ta: ta, tiles: tiles, boxes: boxes,
+             bought: boxes * state.perBox, glue: area * 4.5,
+             grout: area * 0.5, waste: state.waste, perBox: state.perBox,
+             sizeName: SIZES[state.size].name, L: state.L, W: state.W };
+  }
+
+  function paintRange(input){
+    var pc = (input.value - input.min) / (input.max - input.min) * 100;
+    input.style.setProperty("--p", pc + "%");
+  }
+
+  function syncInputs(){
+    LEl.value = String(state.L); WEl.value = String(state.W);
+    tEl.value = String(state.size); waEl.value = String(state.waste); pbEl.value = String(state.perBox);
+    paintRange(LEl); paintRange(WEl); paintRange(waEl); paintRange(pbEl);
+    el("LV").textContent = state.L.toFixed(1);
+    el("WV").textContent = state.W.toFixed(1);
+    el("waV").textContent = String(state.waste);
+    el("pbV").textContent = String(state.perBox);
+  }
+
+  function render(){
+    var r = compute();
+    last = r;
+    el("rA").textContent = r.area.toFixed(1);
+    el("rTA").textContent = r.ta.toFixed(2);
+    el("rT").textContent = String(r.tiles);
+    el("rB").textContent = String(r.boxes);
+    el("rG").textContent = r.glue.toFixed(0);
+    el("rGr").textContent = r.grout.toFixed(1);
+
+    el("hudA").textContent = r.area.toFixed(1);
+    el("hudT").textContent = String(r.tiles);
+    el("hudB").textContent = String(r.boxes);
+
+    var v = el("verdict"), cls, msg;
+    var extra = r.bought - r.tiles;
+    if (r.waste >= 15) {
+      cls = "warn";
+      msg = "هدر <b>" + r.waste + "%</b> رقم عالي — مناسب لو الأرضية فيها قص كتير، ولو مستطيلة بسيطة ممكن تنزّله لـ5–10%.";
+    } else if (extra >= r.perBox) {
+      cls = "warn";
+      msg = "هتشتري <b>" + r.boxes + "</b> كرتونة = <b>" + r.bought + "</b> بلاطة، ومحتاج <b>" + r.tiles + "</b> — الفايض كرتونة كاملة تقريبًا.";
+    } else {
+      cls = "ok";
+      msg = "محتاج <b>" + r.tiles + "</b> بلاطة = <b>" + r.boxes + "</b> كرتونة (" + r.perBox + " في الكرتونة)، و<b>" + r.glue.toFixed(0) + " كجم</b> لزق.";
+    }
+    v.className = "verdict " + cls;
+    v.innerHTML = msg;
+
+    drawChart(r);
+  }
+
+  /* ---------- scene ---------- */
+  var sc = el("scene"), sctx = sc.getContext("2d");
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var t0 = performance.now(), laid = 0;
+
+  function sizeScene(){
+    var rect = sc.getBoundingClientRect();
+    W = Math.max(320, rect.width); H = Math.max(200, rect.height);
+    sc.width = Math.round(W * dpr); sc.height = Math.round(H * dpr);
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawScene(now){
+    var dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
+    if (!last) last = compute();
+
+    sctx.clearRect(0, 0, W, H);
+    var bg = sctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#0f2530"); bg.addColorStop(1, "#060d11");
+    sctx.fillStyle = bg; sctx.fillRect(0, 0, W, H);
+
+    // floor plate
+    var fx = W * 0.08, fy = H * 0.16, fw = W * 0.84, fh = H * 0.66;
+    sctx.fillStyle = "#0c1a21";
+    sctx.fillRect(fx, fy, fw, fh);
+    sctx.strokeStyle = "#22404d"; sctx.lineWidth = 2;
+    sctx.strokeRect(fx, fy, fw, fh);
+
+    // grid of tiles, sized by ratio
+    var s = SIZES[state.size];
+    var tw = s.cm, th = s.h || s.cm;
+    var cellW = fw / Math.max(3, Math.round(state.L * 100 / tw));
+    var cellH = fh / Math.max(3, Math.round(state.W * 100 / th));
+    cellW = Math.min(cellW, 90); cellH = Math.min(cellH, 90);
+    var cols = Math.floor(fw / cellW), rows = Math.floor(fh / cellH);
+
+    laid += dt * 0.9;
+    var total = cols * rows;
+    var done = Math.min(total, Math.floor(laid));
+    if (laid > total + 20) laid = 0;
+
+    for (var r0 = 0; r0 < rows; r0++) {
+      for (var c0 = 0; c0 < cols; c0++) {
+        var idx = r0 * cols + c0;
+        var x = fx + c0 * cellW, y = fy + r0 * cellH;
+        if (idx < done) {
+          var shade = 0.55 + ((idx * 37) % 40) / 100;
+          sctx.fillStyle = "rgba(111,211,217," + shade + ")";
+          sctx.fillRect(x + 1.5, y + 1.5, cellW - 3, cellH - 3);
+          sctx.strokeStyle = "rgba(6,13,17,.6)"; sctx.lineWidth = 1;
+          sctx.strokeRect(x + 1.5, y + 1.5, cellW - 3, cellH - 3);
+        } else {
+          sctx.strokeStyle = "rgba(34,64,77,.7)"; sctx.lineWidth = 1;
+          sctx.strokeRect(x + 1.5, y + 1.5, cellW - 3, cellH - 3);
+        }
+      }
+    }
+
+    // trowel
+    var tr = done % Math.max(1, total);
+    var trX = fx + (tr % cols) * cellW + cellW / 2;
+    var trY = fy + Math.floor(tr / cols) * cellH + cellH / 2;
+    sctx.save();
+    sctx.translate(trX, trY);
+    sctx.rotate(-0.25);
+    sctx.fillStyle = "#e3c48b";
+    sctx.fillRect(-14, -5, 28, 10);
+    sctx.strokeStyle = "#8a7448"; sctx.lineWidth = 2;
+    sctx.beginPath(); sctx.moveTo(14, 0); sctx.lineTo(26, 0); sctx.stroke();
+    sctx.restore();
+
+    // labels
+    sctx.fillStyle = "#93aebd"; sctx.font = "11px ui-monospace,Consolas,monospace";
+    sctx.textAlign = "left"; sctx.direction = "ltr";
+    sctx.fillText(state.L.toFixed(1) + " × " + state.W.toFixed(1) + " m", fx, fy - 8);
+    sctx.textAlign = "right";
+    sctx.fillText(s.name, fx + fw, fy - 8);
+
+    // ground
+    sctx.fillStyle = "rgba(111,211,217,.05)";
+    sctx.fillRect(0, H - 20, W, 20);
+
+    requestAnimationFrame(drawScene);
+  }
+
+  /* ---------- chart ---------- */
+  var ch = el("chart"), cctx = ch.getContext("2d");
+
+  function sizeChart(){
+    var rect = ch.getBoundingClientRect();
+    var w = Math.max(300, rect.width), h = Math.max(200, rect.height);
+    ch.width = Math.round(w * dpr); ch.height = Math.round(h * dpr);
+    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawChart(r){
+    var rect = ch.getBoundingClientRect();
+    var w = Math.max(300, rect.width), h = Math.max(200, rect.height);
+    cctx.clearRect(0, 0, w, h);
+    var padL = 52, padR = 14, padT = 16, padB = 32;
+    var plotW = w - padL - padR, plotH = h - padT - padB;
+    var aMax = 120;
+
+    var pts = [], maxB = 0;
+    for (var a = 2; a <= aMax; a += 2) {
+      var tiles = Math.ceil(a * (1 + state.waste / 100) / r.ta);
+      var boxes = Math.ceil(tiles / state.perBox);
+      if (boxes > maxB) maxB = boxes;
+      pts.push({ a: a, b: boxes });
+    }
+    maxB = Math.max(maxB, r.boxes) * 1.05;
+
+    cctx.font = "11px ui-monospace,Consolas,monospace";
+    for (var i = 0; i <= 4; i++) {
+      var y = padT + plotH * i / 4;
+      cctx.strokeStyle = "rgba(34,51,62,.9)"; cctx.lineWidth = 1;
+      cctx.beginPath(); cctx.moveTo(padL, y); cctx.lineTo(padL + plotW, y); cctx.stroke();
+      cctx.fillStyle = "#93aebd"; cctx.textAlign = "right";
+      cctx.fillText((maxB * (1 - i / 4)).toFixed(0), padL - 6, y + 4);
+    }
+    for (var j = 0; j <= 4; j++) {
+      var x = padL + plotW * j / 4;
+      cctx.fillStyle = "#93aebd"; cctx.textAlign = "center";
+      cctx.fillText(String(Math.round(aMax * j / 4)), x, h - 10);
+    }
+
+    cctx.beginPath();
+    pts.forEach(function(pt, idx){
+      var x = padL + plotW * (pt.a - 2) / (aMax - 2);
+      var y = padT + plotH * (1 - pt.b / maxB);
+      if (idx === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+    });
+    cctx.strokeStyle = "#6fd3d9"; cctx.lineWidth = 2.4; cctx.stroke();
+
+    var mx = padL + plotW * (Math.min(aMax, r.area) - 2) / (aMax - 2);
+    var my = padT + plotH * (1 - r.boxes / maxB);
+    cctx.beginPath(); cctx.arc(mx, my, 6, 0, Math.PI * 2);
+    cctx.fillStyle = "#e3c48b"; cctx.fill();
+    cctx.strokeStyle = "#060d11"; cctx.lineWidth = 2; cctx.stroke();
+    cctx.fillStyle = "#e3c48b"; cctx.textAlign = "center";
+    cctx.fillText(r.area.toFixed(0) + " m²  " + r.boxes + " boxes", Math.min(w - 84, Math.max(84, mx)), Math.max(18, my - 12));
+  }
+
+  /* ---------- audio ---------- */
+  var ac = null, src = null, gain = null, sndOn = false;
+
+  function startAudio(){
+    if (!ac) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ac = new AC();
+    }
+    if (ac.state === "suspended") ac.resume();
+    if (!src) {
+      var len = ac.sampleRate * 2;
+      var buf = ac.createBuffer(1, len, ac.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * 0.3;
+      src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+      var bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1200; bp.Q.value = 1.2;
+      gain = ac.createGain(); gain.gain.value = 0;
+      src.connect(bp); bp.connect(gain); gain.connect(ac.destination);
+      src.start();
+    }
+    return true;
+  }
+
+  function blip(freq){
+    if (!sndOn || !ac) return;
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = "triangle"; o.frequency.value = freq;
+    g.gain.value = 0.0001;
+    o.connect(g); g.connect(ac.destination);
+    var t = ac.currentTime;
+    g.gain.exponentialRampToValueAtTime(0.05, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+    o.start(t); o.stop(t + 0.15);
+  }
+
+  el("snd").addEventListener("click", function(){
+    if (!sndOn) {
+      if (!startAudio()) { this.textContent = "الصوت مش متاح"; return; }
+      sndOn = true; this.classList.add("on"); this.textContent = "صوت: شغّال";
+      gain.gain.setTargetAtTime(0.022, ac.currentTime, 0.5);
+      blip(540);
+    } else {
+      sndOn = false; this.classList.remove("on"); this.textContent = "صوت: مقفول";
+      if (gain) gain.gain.setTargetAtTime(0, ac.currentTime, 0.2);
+    }
+  });
+
+  /* ---------- wiring ---------- */
+  function bind(input, key, parse, labelId, fmt){
+    input.addEventListener("input", function(){
+      state[key] = parse(this.value); paintRange(this);
+      if (labelId) el(labelId).textContent = fmt ? fmt(state[key]) : String(state[key]);
+      render(); blip(330 + Math.random() * 160);
+    });
+  }
+  bind(LEl, "L", function(v){ return parseFloat(v); }, "LV", function(v){ return v.toFixed(1); });
+  bind(WEl, "W", function(v){ return parseFloat(v); }, "WV", function(v){ return v.toFixed(1); });
+  bind(waEl, "waste", function(v){ return parseInt(v, 10); }, "waV");
+  bind(pbEl, "perBox", function(v){ return parseInt(v, 10); }, "pbV");
+  tEl.addEventListener("change", function(){
+    state.size = parseInt(this.value, 10); render(); blip(500);
+  });
+
+  /* ---------- test hook ---------- */
+  window.__balat = {
+    state: state,
+    sizes: SIZES.map(function(s){ return s.name; }),
+    compute: compute,
+    set: function(L, W, sizeIdx, waste, perBox){
+      if (typeof L === "number") state.L = L;
+      if (typeof W === "number") state.W = W;
+      if (typeof sizeIdx === "number") state.size = sizeIdx;
+      if (typeof waste === "number") state.waste = waste;
+      if (typeof perBox === "number") state.perBox = perBox;
+      syncInputs(); render();
+      var r = last;
+      return {
+        area: Number(r.area.toFixed(2)), tile: Number(r.ta.toFixed(4)),
+        tiles: r.tiles, boxes: r.boxes, bought: r.bought,
+        glue: Number(r.glue.toFixed(1)), grout: Number(r.grout.toFixed(2))
+      };
+    }
+  };
+
+  function size(){ sizeScene(); sizeChart(); render(); }
+  window.addEventListener("resize", size);
+
+  sizeScene(); sizeChart(); syncInputs(); render();
+  requestAnimationFrame(drawScene);
+})();
+</script>
+</body>
+</html>
